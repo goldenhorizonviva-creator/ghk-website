@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +17,7 @@
 (function(){
   var saved = null;
   try{ saved = localStorage.getItem('ghk-lang'); }catch(e){}
-  var lang = saved || ((navigator.language||'').toLowerCase().indexOf('ko')===0 ? 'ko' : 'en');
+  var lang = saved || 'en';
   if(lang==='en'){ document.documentElement.classList.add('en'); }
   document.documentElement.lang = lang;
 })();
@@ -773,47 +773,134 @@
   </div>
 </section>
 <section class="faq" id="faq">
+  <style>
+    .ghk-team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .ghk-team-member {
+      text-align: center;
+      padding: 20px 15px;
+      border-right: 1px solid #d5cbbb;
+    }
+
+    .ghk-team-member:last-child {
+      border-right: none;
+    }
+
+    .ghk-team-member h3 {
+      color: #073c4b;
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .ghk-team-role {
+      color: #9b7936;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+
+    .ghk-team-country {
+      color: #64717a;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    @media (max-width: 600px) {
+      .ghk-team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .ghk-team-member {
+        padding: 12px 5px;
+      }
+
+      .ghk-team-member h3 {
+        font-size: 15px;
+        min-height: 44px;
+        overflow-wrap: anywhere;
+      }
+
+      .ghk-team-role {
+        font-size: 11px;
+        min-height: 72px;
+        overflow-wrap: anywhere;
+      }
+
+      .ghk-team-country {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+      }
+    }
+  </style>
+
   <div class="wrap">
     <div class="section-head">
       <div class="kicker">OUR TEAM</div>
       <h2>
-        <span class="i18n-ko"> 운영진 소개 </span>
+        <span class="i18n-ko">운영진 소개</span>
         <span class="i18n-en">Our Team</span>
       </h2>
     </div>
 
-    <div id="faqList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:16px;text-align:center;">
-<div style="padding:28px 12px;background:#ffffff;border:1px solid #d9dfe5;border-radius:12px;">
-  <h3 style="color:#073c4b;font-size:22px;">Sophia Park</h3>
-  <p style="color:#a88740;font-weight:600;">Founder &amp; Managing Director</p>
-  <p>South Korea</p>
-</div>
-      <div style="padding:28px 12px;background:#ffffff;border:1px solid #d9dfe5;border-radius:12px;">
-        <h3 style="color:#073c4b;font-size:22px;">Banja</h3>
-        <p style="color:#a88740;font-weight:600;">Regional Recruitment Director</p>
-        <p>Sri Lanka</p>
+    <div class="ghk-team-grid" id="faqList">
+
+      <div class="ghk-team-member">
+        <h3>Sophia Park</h3>
+        <p class="ghk-team-role">
+          Founder &amp; Managing Director
+        </p>
+        <p class="ghk-team-country">South Korea</p>
       </div>
 
-      <div style="padding:28px 12px;background:#ffffff;border:1px solid #d9dfe5;border-radius:12px;">
-        <h3 style="color:#073c4b;font-size:22px;">Saman</h3>
-        <p style="color:#a88740;font-weight:600;">Recruitment Director</p>
-        <p>Sri Lanka</p>
+      <div class="ghk-team-member">
+        <h3>Chameen Banja</h3>
+        <p class="ghk-team-role">
+          Regional Recruitment Director
+        </p>
+        <p class="ghk-team-country">Sri Lanka</p>
       </div>
+
+      <div class="ghk-team-member">
+        <h3>Saman</h3>
+        <p class="ghk-team-role">
+          Recruitment Director
+        </p>
+        <p class="ghk-team-country">Sri Lanka</p>
+      </div>
+
     </div>
-  <div style="text-align:center;margin:28px auto 0;">
-  <p style="font-size:18px;font-weight:600;color:#073c4b;">Contact Our Team</p>
-  <p>
-    <a href="https://wa.me/821021217622" target="_blank" rel="noopener noreferrer" style="color:#073c4b;font-weight:600;">
-      WhatsApp: +82 10-2121-7622
-    </a>
-  </p>
-  <p>
-    <a href="mailto:info@goldenhorizonkorea.com" style="color:#073c4b;">
-      info@goldenhorizonkorea.com
-    </a>
-  </p>  
+
+    <div style="text-align:center;margin:35px auto 0;">
+
+      <p style="color:#073c4b;font-size:16px;font-weight:600;margin-bottom:14px;">
+        Contact Our Team
+      </p>
+
+      <a href="https://wa.me/821021217622"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="display:inline-block;background:#073c4b;color:#ffffff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:500;text-decoration:none;">
+        WhatsApp · +82 10-2121-7622
+      </a>
+
+      <p style="margin-top:12px;font-size:13px;">
+        <a href="mailto:info@goldenhorizonkorea.com"
+           style="color:#64717a;text-decoration:none;">
+          info@goldenhorizonkorea.com
+        </a>
+      </p>
+
+    </div>
   </div>
-  </div>  
 </section>
 
 <section class="gallery" id="office">
